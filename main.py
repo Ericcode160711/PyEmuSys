@@ -70,8 +70,6 @@ os.system('clear')
 
 # 设置账户
 edit_config.read_config()
-#print(edit_config.user)
-#print(edit_config.passwd)
 if edit_config.user == "" and edit_config.passwd == "":
     # 如果未检测到已保存的用户密码，则要求用户输入并保存
     print("No user and password found. Please set them up.")
