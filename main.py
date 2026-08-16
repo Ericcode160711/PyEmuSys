@@ -1,6 +1,10 @@
 import sys
 import getpass
 import warnings
+import os
+import random
+import time
+from pathlib import Path
 try:
     from colorama import Fore, Style, init
 except ImportError:
@@ -10,12 +14,9 @@ except ImportError:
     Fore = Style = _NoColor()
     def init(autoreset=True):
         pass
-import os
-import random
-import time
-from pathlib import Path
 import edit_config
 import command_line_prompt
+import bg
 
 # 函数定义
 def start_log(level, message):
@@ -81,6 +82,7 @@ if edit_config.user == "" and edit_config.passwd == "":
 else:
     user = getpass.getpass("Enter username: ")
     passwd = getpass.getpass("Enter password: ")
+    machine = edit_config.machine
     if user == edit_config.user and passwd == edit_config.passwd:
         print("Login successful!")
     else:
@@ -95,3 +97,24 @@ else:
             elif i == 1:
                 print("Login failed! Exiting...")
                 sys.exit(1)
+os.system('clear')
+
+dir_path = "~"
+
+bg.bg_c._apply_ubuntu_bg()
+try:
+    while True:
+        # 组成带颜色的提示符；背景使用真实终端背景色（OSC 11），前景仍用 ANSI 颜色
+        prompt = (
+            f"{bg.bg_c.COLOR_USER}{user}{bg.bg_c.RESET_ALL}"
+            f"{bg.bg_c.COLOR_AT_HOST}@{machine}{bg.bg_c.RESET_ALL}"
+            f"{bg.bg_c.COLOR_DIR}:{dir_path}{bg.bg_c.RESET_ALL}"
+            f"{bg.bg_c.COLOR_DOLLAR}$ {bg.bg_c.RESET_ALL}"
+        )
+        input(prompt)
+        time.sleep(0.5)
+except KeyboardInterrupt:
+    pass
+finally:
+    bg.bg_c._restore_terminal_bg()
+ 

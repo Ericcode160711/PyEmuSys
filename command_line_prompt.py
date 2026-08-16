@@ -1,2 +1,6 @@
-# 该模块当前仅作为占位符，避免 main.py 导入失败
-# 可以根据需要在此处添加命令行提示或交互功能。
+class CommandLinePrompt:
+
+    def __init__(self, command):
+        # 初始化时可传入一个默认命令或保留 None
+        self.command = command
+
