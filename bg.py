@@ -5,8 +5,7 @@ class bg_c:
     # 使用 OSC 11 修改真实终端背景色；若终端不支持，则退回到 ANSI 颜色
     # 在程序运行期间应用真实终端背景；退出时恢复默认背景
     UBUNTU_BG_RGB = (48, 10, 36)  # 近似 Ubuntu 终端背景色 (#300a24)
-    COLOR_USER = '\x1b[38;2;0;255;0m'     # 用户名：绿色
-    COLOR_AT_HOST = '\x1b[38;2;255;199;0m' # @machine：橙色
+    COLOR_USER_AT_HOST = '\x1b[38;2;0;255;0m'     # 用户名：绿色
     COLOR_DIR = '\x1b[38;2;85;170;255m'   # 目录：浅蓝
     COLOR_DOLLAR = '\x1b[38;2;255;255;255m' # $ 符号：白色
     RESET_ALL = '\x1b[0m'

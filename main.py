@@ -1,8 +1,8 @@
+#导入库
 import sys
 import getpass
 import warnings
 import os
-import random
 import time
 from pathlib import Path
 try:
@@ -17,6 +17,7 @@ except ImportError:
 import edit_config
 import command_line_prompt
 import bg
+import log
 
 # 函数定义
 def start_log(level, message):
@@ -45,29 +46,13 @@ run_num_file.touch(exist_ok=True)
 root = target
 config_dir = target_config
 config_file = config_dir / "config.json"
+
 # 读取配置文件并判断是否为空
 edit_config.open_config_file()
 warnings.filterwarnings("ignore", category=getpass.GetPassWarning)
 
 # 启动模拟系统(跑服务启动代码)
-print("Booting from Volmome 1(/dev/sda1) ...")
-time.sleep(5)
-print("[ 0.004] Linux 7.1+rpt-rpi-v8 (Emulated) ")
-time.sleep(random.uniform(0.5, 1.5))
-print("[ 0.015] CPU: AMD Ryzen 9 9950X3D2 32-Core Processor (16 cores) @ 5.6 GHz(Emulated)")
-time.sleep(random.uniform(0.5, 1.5))
-print("[ 0.050] GPU: NVIDIA GeForce RTX 5090 (Emulated)")
-time.sleep(random.uniform(0.5, 1.5))
-print("[ 0.101] Switch to the virtual root filesystem... [ OK ]")
-time.sleep(random.uniform(0.5, 1.5))
-os.system('clear')
-start_log("[OK]", "Starting kwin.service ...")
-time.sleep(random.uniform(0.5, 1.5))
-start_log("[OK]", "Starting /usr/bin/volmome.service ...")
-time.sleep(random.uniform(0.5, 1.5))
-start_log("[OK]", "Starting /usr/bin/console.service ...")
-time.sleep(1)
-os.system('clear')
+log.print_log()
 
 # 设置账户
 edit_config.read_config()
@@ -106,8 +91,7 @@ try:
     while True:
         # 组成带颜色的提示符；背景使用真实终端背景色（OSC 11），前景仍用 ANSI 颜色
         prompt = (
-            f"{bg.bg_c.COLOR_USER}{user}{bg.bg_c.RESET_ALL}"
-            f"{bg.bg_c.COLOR_AT_HOST}@{machine}{bg.bg_c.RESET_ALL}"
+            f"{bg.bg_c.COLOR_USER_AT_HOST}{user}@{machine}{bg.bg_c.RESET_ALL}"
             f"{bg.bg_c.COLOR_DIR}:{dir_path}{bg.bg_c.RESET_ALL}"
             f"{bg.bg_c.COLOR_DOLLAR}$ {bg.bg_c.RESET_ALL}"
         )
